@@ -1,5 +1,5 @@
 
-const categories=[{name:'Lanches',className:'burger'},{name:'Porções',className:'fries'},{name:'Sorvetes',className:'ice'},{name:'Bebidas',className:'drink'}];
+const categories=[{name:'Lanches',className:'burger'},{name:'Porções',className:'fries'},{name:'Sorvetes',className:'ice'},{name:'Bebidas',className:'drink'},{name:'Açaí',className:'acai-icon'}];
 const menuRows=[
  ['Lanches','Cachorro quente','Pão, 2 salsichas, molho, frango, bacon e batata palha.',26,'sand-0'],
  ['Lanches','X-cachorro','Pão, 2 salsichas, molho, hambúrguer artesanal, frango, bacon, presunto, mussarela e batata palha.',30,'sand-1'],
@@ -99,6 +99,12 @@ function draw(){
  const featured=items.filter(p=>['X-Saborella','Batata completa','Milkshake 500 ml'].includes(p.name));
  $('featured').innerHTML=featured.map(p=>`<article class="featured-card"><button class="featured-photo food ${p.photo}" data-detail="${p.id}" aria-label="Ver ${p.name}"></button><div class="featured-copy"><small>${p.cat}</small><h3>${p.name}</h3><strong>${money(p.price)}</strong><button class="featured-add" data-add="${p.id}" aria-label="Adicionar ${p.name}">Adicionar +</button></div></article>`).join('');
  $('categories').innerHTML=categories.map(c=>`<button class="category ${c.name===active?'active':''}" data-category="${c.name}"><span class="circle ${c.name==='Todos'?'all-circle':'food '+c.className}">${c.name==='Todos'?'S':''}</span>${c.name}</button>`).join('');
+ if(active==='Açaí'){
+ $('heading').textContent='Açaí';$('count').textContent='Monte seu açaí';
+ $('grid').innerHTML=`<article class="acai-builder"><div class="acai-intro"><img class="acai-hero" src="assets/acai-icon.svg" alt="Ilustração de açaí"><div><h3>Monte seu açaí</h3><p>Tamanhos, valores e acompanhamentos sob consulta.</p></div></div><label>Qual tamanho você prefere?<input class="acai-size" id="acaiSize" placeholder="Ex.: 300 ml, 500 ml ou outro"></label><strong>Acompanhamentos desejados</strong><p>Selecione sugestões para consultar a disponibilidade.</p><div class="acai-options">${['Banana','Morango','Granola','Leite em pó','Leite condensado','Paçoca','Chocolate','Coco'].map(x=>'<label><input type="checkbox" name="acaiExtra" value="'+x+'">'+x+'</label>').join('')}</div><a class="card-add" id="acaiConsult" href="https://wa.me/5544997733199" target="_blank" rel="noopener">Consultar pelo WhatsApp</a></article>`;
+ const sync=()=>{const size=$('acaiSize').value.trim();const extras=[...document.querySelectorAll('input[name="acaiExtra"]:checked')].map(x=>x.value);$('acaiConsult').href='https://wa.me/5544997733199?text='+encodeURIComponent('Olá! Gostaria de consultar o açaí da Saborella.'+(size?' Tamanho: '+size+'.':'')+(extras.length?' Acompanhamentos desejados: '+extras.join(', ')+'.':'')+' Quais valores e opções estão disponíveis?')};
+ $('grid').querySelector('.acai-builder').addEventListener('input',sync);sync();update();return;
+ }
  const list=items.filter(p=>p.cat===active);
  $('heading').textContent=active;
  $('count').textContent=list.length+' produtos';

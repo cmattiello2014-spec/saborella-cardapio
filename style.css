@@ -103,3 +103,32 @@ body{background:linear-gradient(rgba(255,248,243,.46),rgba(255,248,243,.46)),url
 
 /* ClickFood e ajustes de apresentação */
 .head-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.clickfood-brand{width:112px;height:48px;object-fit:contain;display:block}.hero-photo.hero-video{height:auto;min-height:0;align-self:center;background:none;mask-image:none;margin-right:0}.hero-photo.hero-video video{position:static;width:100%;height:auto;object-fit:contain;display:block}.hero-photo.hero-video::after,.hero-photo.hero-video::before{display:none}.cf-reference[hidden]{display:none!important}.cf-reference{padding:9px 12px;border:1px solid #b98d58;border-radius:9px;background:#332820}.cf-reference small,.reference-help{display:block;font-size:12px;line-height:1.4;margin-bottom:6px}.cf-reference small{color:#e6d0b6}@media(max-width:700px){.hero-photo.hero-video{align-self:stretch;margin:0 14px 17px}.clickfood-brand{width:86px;height:40px}.head-actions{gap:6px}}
+
+/* Identidade Saborella: verde predominante, vermelho e branco */
+:root{--wine:#075638;--wine-dark:#043e29;--cream:#fff;--gold:#c51d26;--ink:#172c22;--muted:#4b6556;--paper:#f4f8f5;--line:#c9ddcf}
+body{background:#f4f8f5;color:var(--ink)}
+.topline{background:#043e29;color:#fff}.topline span{color:#ff969a}
+.header,.dock{background:#fff;border-color:#c9ddcf;color:#173e2b}
+.brand strong{color:#c51d26}.brand small,.brand small i{color:#075638}
+.hero{background:linear-gradient(115deg,#033b27 0%,#075638 54%,#167648 100%);color:white}
+.hero h1,.hero-description{color:white}.hero h1 em{color:#ffb8b9}.hero .eyebrow,.hero-tags,.store-address{color:#fff}
+.hero-photo.hero-video{border-color:#e5f3e9;box-shadow:0 18px 50px #00281966}
+.hero-copy .instagram-cta,.instagram-cta{background:#fff;color:#075638;border-color:#d4e8d9}.instagram-icon{background:#c51d26;color:white}.instagram-copy small{color:#4b6556}
+main.wrap{background:linear-gradient(130deg,#f7fbf8,#e6f2e9);border-color:#c7dfce}
+.spotlight,.feature{background:linear-gradient(110deg,#06452e,#0b6841);color:#fff}
+.spotlight .eyebrow,.spotlight h2,.text-link,.feature h2,.feature p{color:#fff}
+.featured-card,.product,.advantages article{background:#fff;border-color:#c9ddcf;color:#172c22;box-shadow:0 5px 18px #174e2e15}
+.featured-copy small,.product-body p,.demo{color:#4b6556}.product-body h3,.featured-copy h3{color:#173e2b}
+.price,.featured-copy strong,.dock #total{color:#075638}
+.card-add,.featured-add,.dock .btn,.btn{background:#c51d26;color:white;box-shadow:none}.card-add:hover,.featured-add:hover,.dock .btn:hover,.btn:hover{background:#a9161e}
+.category{background:#fff;border-color:#c9ddcf;color:#075638}.category:hover{background:#e1f0e6}.category.active{background:#075638;border-color:#075638;color:#fff;box-shadow:none}.category .circle,.circle.food,.category.active .circle{background-color:#e7f3ea}
+.categories{grid-template-columns:repeat(5,minmax(0,1fr))}
+.menu,.menu-group-title,.extras-panel{border-color:#c9ddcf}.menu-group-title,.extras-panel h4{color:#075638}.extras-panel p,.cart-extras{color:#4b6556}
+.brand-panel{background:#e5f2e9;color:#075638}.brand-panel .brand strong{color:#c51d26}.brand-panel .brand small,.brand-panel>span{color:#075638}
+dialog,.checkout-panel,.field,.choice span,.extra-option{background:#fff;color:#173e2b;border-color:#c9ddcf}
+.choice input:checked+span{background:#075638;color:#fff;border-color:#075638;box-shadow:0 0 0 2px #c51d26}.choice input:checked+span small{color:#fff}
+.extra-option:has(input:checked){background:#e3f2e8;border-color:#075638}.close{background:#e5f2e9;color:#075638}
+.cf-reference{background:#e5f2e9;border-color:#9fbfa9}.cf-reference small{color:#315d43}
+.acai-icon{background:url('assets/acai-icon.svg') center/contain no-repeat!important}
+.acai-builder{grid-column:1/-1;background:white;border:1px solid #c9ddcf;border-radius:18px;padding:24px;display:grid;gap:14px}.acai-builder h3{margin:0;color:#075638;font-size:25px}.acai-builder p{margin:0;color:#4b6556}.acai-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px}.acai-options label{display:flex;align-items:center;gap:8px;padding:10px;border:1px solid #c9ddcf;border-radius:9px;color:#173e2b}.acai-options input{accent-color:#075638}.acai-builder .card-add{text-align:center;display:block}.acai-builder .acai-hero{width:110px;height:110px;object-fit:contain}.acai-builder .acai-intro{display:flex;gap:16px;align-items:center}.acai-builder .acai-size{padding:11px;border:1px solid #c9ddcf;border-radius:8px;width:100%;background:white;color:#173e2b}
+@media(max-width:570px){.acai-builder{padding:15px}.acai-builder .acai-hero{width:80px;height:80px}.acai-builder h3{font-size:20px}}

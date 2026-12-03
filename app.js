@@ -1,24 +1,128 @@
-const categories=[{name:'Todos',className:'all-circle'},{name:'Sorvetes',className:'ice'},{name:'Lanches',className:'burger'},{name:'Porções',className:'fries'},{name:'Bebidas',className:'drink'}];
-const items=[{id:1,cat:'Sorvetes',name:'Taça de sorvete',desc:'Três sabores cremosos para adoçar o dia.',price:15,photo:'ice'},{id:2,cat:'Bebidas',name:'Milk-shake',desc:'Uma bebida gelada e irresistível.',price:18,photo:'drink'},{id:3,cat:'Lanches',name:'Hambúrguer artesanal',desc:'Pão macio, carne e acompanhamentos.',price:25,photo:'burger'},{id:4,cat:'Porções',name:'Batata frita',desc:'Douradinha e crocante para compartilhar.',price:22,photo:'fries'}];
-let active='Todos',basket={};
-try{basket=JSON.parse(localStorage.getItem('saborella-cart')||'{}')||{}}catch{}
+
+const categories=[{name:'Lanches',className:'burger'},{name:'Porções',className:'fries'},{name:'Sorvetes',className:'ice'},{name:'Bebidas',className:'drink'}];
+const menuRows=[
+ ['Lanches','Cachorro quente','Pão, 2 salsichas, molho, frango, bacon e batata palha.',26,'sand-0'],
+ ['Lanches','X-cachorro','Pão, 2 salsichas, molho, hambúrguer artesanal, frango, bacon, presunto, mussarela e batata palha.',30,'sand-1'],
+ ['Lanches','X-salada','Pão, hambúrguer artesanal, presunto, mussarela, tomate e alface.',26,'sand-2'],
+ ['Lanches','X-bacon','Pão, hambúrguer artesanal, bacon, presunto, mussarela, tomate e alface.',30,'sand-3'],
+ ['Lanches','X-bacon com frango','Pão, hambúrguer artesanal, bacon, frango, presunto, mussarela, tomate e alface.',30,'sand-4'],
+ ['Lanches','X-bacon com ovo','Pão, hambúrguer artesanal, bacon, ovo, presunto, mussarela, tomate e alface.',30,'sand-5'],
+ ['Lanches','X-bacon com calabresa','Pão, hambúrguer artesanal, bacon, calabresa, presunto, mussarela, tomate e alface.',30,'sand-6'],
+ ['Lanches','X-frango','Pão, hambúrguer artesanal, frango, presunto, mussarela, tomate e alface.',28,'sand-7'],
+ ['Lanches','X-calabresa','Pão, hambúrguer artesanal, calabresa, presunto, mussarela, tomate e alface.',28,'sand-8'],
+ ['Lanches','X-vegetariano','Pão, ovo, mussarela, batata palha, tomate e alface.',26,'sand-9'],
+ ['Lanches','X-Egg','Pão, hambúrguer artesanal, ovo, presunto, mussarela, tomate e alface.',28,'sand-10'],
+ ['Lanches','X-hambúrguer','Pão, hambúrguer artesanal, presunto e mussarela.',22,'sand-11'],
+ ['Lanches','X-hambúrguer com salsicha','Pão, hambúrguer artesanal, salsicha, presunto e mussarela.',24,'sand-12'],
+ ['Lanches','X-tudo','Pão, hambúrguer artesanal, 2 salsichas, bacon, frango, calabresa, ovo, presunto, mussarela, tomate e alface.',38,'sand-13'],
+ ['Lanches','X-Saborella','Pão, hambúrguer artesanal, bacon, frango, ovo, duas salsichas, calabresa, carne, cebola, presunto, mussarela, tomate e alface.',40,'sand-14'],
+ ['Porções','Batata simples','Porção de batata frita — 300 g.',26,'portion-0'],
+ ['Porções','Batata completa','Porção de batata completa — 700 g.',37,'portion-1'],
+ ['Porções','Calabresa com cebola','Porção de calabresa com cebola — 500 g.',35,'portion-2'],
+ ['Porções','Alcatra com cebola','Porção de alcatra com cebola — 500 g.',48,'portion-3'],
+ ['Porções','Posta de peixe','Porção de posta de peixe — 500 g.',40,'portion-4'],
+ ['Porções','Filé de peixe','Porção de filé de peixe — 500 g.',50,'portion-5'],
+ ['Porções','Porção de frios','Consulte a disponibilidade e o valor.',null,'portion-6'],
+ ['Adicionais','Batata palha','Adicional para seu lanche.',2,'portion-7'],
+ ['Adicionais','Salsicha','Adicional para seu lanche.',2,'portion-8'],
+ ['Adicionais','Cheddar','Adicional para seu lanche.',4,'extra-cheddar'],
+ ['Adicionais','Catupiry','Adicional para seu lanche.',4,'extra-catupiry'],
+ ['Bebidas','Refrigerante lata','Consulte os sabores disponíveis.',6,'','Refrigerantes'],
+ ['Bebidas','Coca-Cola KS','Garrafa KS.',5,'','Refrigerantes'],
+ ['Bebidas','Coca, Fanta ou Sprite 220 ml','Consulte os sabores disponíveis.',3.5,'','Refrigerantes'],
+ ['Bebidas','Refrigerante 1 L','Coca-Cola.',10,'','Refrigerantes'],
+ ['Bebidas','Refrigerante 600 ml','Consulte os sabores disponíveis.',6,'','Refrigerantes'],
+ ['Bebidas','Refrigerante 2 L','Consulte os sabores disponíveis.',15,'','Refrigerantes'],
+ ['Bebidas','Refrigerante Rio Branco 2 L','Garrafa de 2 litros.',10,'','Refrigerantes'],
+ ['Bebidas','Conti 269 ml','Lata.',3,'','Cervejas em lata'],
+ ['Bebidas','Brahma 269 ml','Lata.',4,'','Cervejas em lata'],
+ ['Bebidas','Skol 269 ml','Lata.',4,'','Cervejas em lata'],
+ ['Bebidas','Original 269 ml','Lata.',4.5,'','Cervejas em lata'],
+ ['Bebidas','Brahma 0','Sem álcool.',4,'','Cervejas em lata'],
+ ['Bebidas','Amstel 350 ml','Lata.',5.5,'','Cervejas em lata'],
+ ['Bebidas','Conti 300 ml','Garrafa.',3.5,'','Cervejas 300 ml'],
+ ['Bebidas','Brahma 300 ml','Garrafa.',4,'','Cervejas 300 ml'],
+ ['Bebidas','Skol 300 ml','Garrafa.',4,'','Cervejas 300 ml'],
+ ['Bebidas','Original 300 ml','Garrafa.',4.5,'','Cervejas 300 ml'],
+ ['Bebidas','Antarctica 300 ml','Garrafa.',4,'','Cervejas 300 ml'],
+ ['Bebidas','Heineken Long Neck','Garrafa long neck.',10,'','Long neck'],
+ ['Bebidas','Skol 600 ml','Garrafa.',9,'','Cervejas 600 ml'],
+ ['Bebidas','Brahma 600 ml','Garrafa.',9,'','Cervejas 600 ml'],
+ ['Bebidas','Antarctica 600 ml','Garrafa.',9,'','Cervejas 600 ml'],
+ ['Bebidas','Original 600 ml','Garrafa.',11,'','Cervejas 600 ml'],
+ ['Bebidas','Bally','Energético.',10,'','Energéticos'],
+ ['Bebidas','Monster','Energético.',10,'','Energéticos'],
+ ['Bebidas','Red Bull','Energético.',13,'','Energéticos'],
+ ['Bebidas','Red Horse 2 L','Energético de 2 litros.',15,'','Energéticos'],
+ ['Bebidas','Água com gás','Água mineral.',3.5,'','Águas'],
+ ['Bebidas','Água sem gás','Água mineral.',3.5,'','Águas'],
+ ['Bebidas','Água Limoneto','Água saborizada.',5,'','Águas'],
+ ['Bebidas','Suco de laranja 400 ml','Suco natural.',10,'','Sucos naturais'],
+ ['Bebidas','Suco de maracujá','Polpa com água ou leite.',10,'','Sucos naturais'],
+ ['Bebidas','Suco de abacaxi','Polpa com água ou leite.',10,'','Sucos naturais'],
+ ['Bebidas','Suco de abacaxi com hortelã','Polpa com água ou leite.',10,'','Sucos naturais'],
+ ['Bebidas','Suco de frutas vermelhas','Polpa com água ou leite.',10,'','Sucos naturais'],
+ ['Bebidas','Suco de uva','Polpa com água ou leite.',10,'','Sucos naturais'],
+ ['Bebidas','Suco de acerola','Polpa com água ou leite.',10,'','Sucos naturais'],
+ ['Sorvetes','Picolé de frutas','Consulte os sabores disponíveis.',1.5,'','Picolés'],
+ ['Sorvetes','Picolé de leite','Consulte os sabores disponíveis.',1.5,'','Picolés'],
+ ['Sorvetes','Picolé Skimo','Picolé Skimo.',4,'','Picolés'],
+ ['Sorvetes','Moreninha','Picolé Moreninha.',5,'','Picolés'],
+ ['Sorvetes','Milkshake 300 ml','Consulte os sabores disponíveis.',11,'','Milkshakes'],
+ ['Sorvetes','Milkshake 500 ml','Consulte os sabores disponíveis.',16,'','Milkshakes'],
+ ['Sorvetes','Casquinha 1 sabor','Uma bola de sorvete.',4.5,'','Casquinhas e copos'],
+ ['Sorvetes','Casquinha 2 sabores','Duas bolas de sorvete.',7,'','Casquinhas e copos'],
+ ['Sorvetes','Copo 1 sabor','Sorvete no copo.',4.5,'','Casquinhas e copos'],
+ ['Sorvetes','Copo 2 sabores','Sorvete no copo.',7,'','Casquinhas e copos'],
+ ['Sorvetes','Copo 3 sabores','Sorvete no copo.',9,'','Casquinhas e copos'],
+ ['Sorvetes','Copo 4 sabores','Sorvete no copo.',11,'','Casquinhas e copos'],
+ ['Sorvetes','Pote 1 litro','Sorvete em pote.',28,'','Potes'],
+ ['Sorvetes','Pote 2 litros','Sorvete em pote.',45,'','Potes'],
+ ['Sorvetes','Pote 5 litros','Sorvete em pote.',65,'','Potes'],
+ ['Sorvetes','Pote 10 litros','Sorvete em pote.',115,'','Potes'],
+ ['Sorvetes','Cestinha de 2 sabores','Sorvete na cestinha.',9,'','Cestinhas e sundaes'],
+ ['Sorvetes','Cestinha de 3 sabores','Sorvete na cestinha.',12,'','Cestinhas e sundaes'],
+ ['Sorvetes','Sundae de 2 sabores','Sorvete sundae.',9,'','Cestinhas e sundaes'],
+ ['Sorvetes','Sundae de 3 bolas','Sorvete sundae.',12,'','Cestinhas e sundaes'],
+ ['Sorvetes','Vaca preta','Especial da Saborella.',14,'','Especiais']
+];
+const drinkPhotos=['drink-0','drink-1','drink-2','drink-3','drink-4','drink-5','drink-6','drink-7','drink-8','drink-9','drink-10','drink-14','drink-12','drink-7','drink-8','drink-9','drink-10','drink-11','drink-13','drink-9','drink-8','drink-11','drink-10','other-0','other-1','other-2','other-3','drink-15','other-4','other-5','other-6','other-8','other-8','other-8','other-7','other-7','other-7'];
+const icePhotos=['ice-0','ice-1','ice-2','ice-3','ice-4','ice-5','ice-6','ice-7','ice-8','ice-9','ice-10','ice-11','ice-12','ice-13','ice-14','ice-14','ice-15','ice-15','extra-2','extra-2','extra-3'];
+const items=menuRows.map((r,i)=>({id:101+i,cat:r[0],name:r[1],desc:r[2],price:r[3],photo:r[4]||(r[0]==='Bebidas'?drinkPhotos[i-26]:icePhotos[i-63]),group:r[5]||''}));
+let active='Lanches',basket={};
+try{basket=JSON.parse(localStorage.getItem('saborella-cart-v2')||'{}')||{}}catch{}
+const extras=items.filter(p=>p.cat==='Adicionais');
+for(const p of extras)delete basket[p.id];
 const $=id=>document.getElementById(id);
 const money=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 function draw(){
+ const featured=items.filter(p=>['X-Saborella','Batata completa','Milkshake 500 ml'].includes(p.name));
+ $('featured').innerHTML=featured.map(p=>`<article class="featured-card"><button class="featured-photo food ${p.photo}" data-detail="${p.id}" aria-label="Ver ${p.name}"></button><div class="featured-copy"><small>${p.cat}</small><h3>${p.name}</h3><strong>${money(p.price)}</strong><button class="featured-add" data-add="${p.id}" aria-label="Adicionar ${p.name}">Adicionar +</button></div></article>`).join('');
  $('categories').innerHTML=categories.map(c=>`<button class="category ${c.name===active?'active':''}" data-category="${c.name}"><span class="circle ${c.name==='Todos'?'all-circle':'food '+c.className}">${c.name==='Todos'?'S':''}</span>${c.name}</button>`).join('');
- const q=$('search').value.trim().toLowerCase();
- const list=items.filter(p=>(active==='Todos'||p.cat===active)&&(p.name+' '+p.desc).toLowerCase().includes(q));
- $('heading').textContent=active==='Todos'?'Sabores em destaque':active;
+ const list=items.filter(p=>p.cat===active);
+ $('heading').textContent=active;
  $('count').textContent=list.length+' produtos';
- $('grid').innerHTML=list.map(p=>`<article class="product"><button data-detail="${p.id}" class="product-photo food ${p.photo}" aria-label="Ampliar foto de ${p.name}"></button><div class="product-body"><h3>${p.name}</h3><p>${p.desc}</p><strong class="price">${money(p.price)}</strong><button class="card-add" data-add="${p.id}">+ Adicionar</button></div></article>`).join('')||'<p>Nenhum produto encontrado.</p>';
+ const card=p=>`<article class="product ${p.photo?'':'compact-product'}">${p.photo?`<button data-detail="${p.id}" class="product-photo food ${p.photo}" aria-label="Ampliar foto de ${p.name}"></button>`:''}<div class="product-body"><h3>${p.name}</h3><p>${p.desc}</p><strong class="price">${p.price===null?'Sob consulta':money(p.price)}</strong>${p.price===null?`<a class="card-add consult" href="${contact(p.name)}" target="_blank" rel="noopener">Consultar valor</a>`:`<button class="card-add" data-add="${p.id}">+ Adicionar</button>`}</div></article>`;
+ const groups=[...new Set(list.map(p=>p.group))];
+ $('grid').innerHTML=groups.map(group=>`${group?`<h3 class="menu-group-title">${group}</h3>`:''}${list.filter(p=>p.group===group).map(card).join('')}`).join('')||'<p>Nenhum produto encontrado.</p>';
  update();
 }
-function change(id,n){basket[id]=Math.max(0,(basket[id]||0)+n);if(!basket[id])delete basket[id];localStorage.setItem('saborella-cart',JSON.stringify(basket));update()}
-function update(){let count=0,sum=0;for(const p of items){count+=basket[p.id]||0;sum+=p.price*(basket[p.id]||0)}$('badge').textContent=count;$('quantity').textContent='('+count+')';$('total').textContent=money(sum);$('sum').textContent='Total: '+money(sum);$('lines').innerHTML=items.filter(p=>basket[p.id]>0).map(p=>`<div class="line"><div><b>${p.name}</b><br>${money(p.price*basket[p.id])}</div><div class="qty"><button data-remove="${p.id}" aria-label="Remover uma unidade">−</button> ${basket[p.id]} <button data-add="${p.id}" aria-label="Adicionar uma unidade">+</button></div></div>`).join('')||'<p>Sua sacola está vazia.</p>'}
+const contact=name=>`https://wa.me/5544997733199?text=${encodeURIComponent('Olá! Gostaria de consultar o valor de '+name+'.')}`;
+function cartLines(){return Object.entries(basket).map(([key,qty])=>{const [id,tail='']=key.split(':');const p=items.find(x=>x.id===Number(id)&&x.cat!=='Adicionais'&&x.price!==null);if(!p||!(qty>0))return null;const add=tail.split(',').map(Number).map(n=>extras.find(x=>x.id===n)).filter(Boolean);return {key,qty,p,add,unit:p.price+add.reduce((s,x)=>s+x.price,0)}}).filter(Boolean)}
+function change(key,n){key=String(key);const p=items.find(x=>x.id===Number(key.split(':')[0])&&x.cat!=='Adicionais'&&x.price!==null);if(!p)return;basket[key]=Math.max(0,(basket[key]||0)+n);if(!basket[key])delete basket[key];try{localStorage.setItem('saborella-cart-v2',JSON.stringify(basket))}catch{};update()}
+function update(){const lines=cartLines();const count=lines.reduce((s,l)=>s+l.qty,0),sum=lines.reduce((s,l)=>s+l.unit*l.qty,0);$('quantity').textContent='('+count+')';$('total').textContent=money(sum);$('sum').textContent='Total: '+money(sum);$('lines').innerHTML=lines.map(l=>`<div class="line"><div><b>${l.p.name}</b>${l.add.length?`<small class="cart-extras">+ ${l.add.map(x=>x.name).join(', ')}</small>`:''}<br>${money(l.unit*l.qty)}</div><div class="qty"><button data-line="${l.key}" data-delta="-1" aria-label="Remover uma unidade">−</button> ${l.qty} <button data-line="${l.key}" data-delta="1" aria-label="Adicionar uma unidade">+</button></div></div>`).join('')||'<p>Sua sacola está vazia.</p>'}
 function showCart(){update();$('cart').showModal()}
-function showDetail(id){const p=items.find(p=>p.id===id);if(!p)return;$('productDetail').innerHTML=`<div class="detail"><div class="large-photo food ${p.photo}" role="img" aria-label="${p.name}"></div><h3>${p.name}</h3><p>${p.desc}</p><strong class="price">${money(p.price)}</strong><button class="btn full" data-add="${p.id}" style="margin-top:15px">Adicionar à sacola</button></div>`;$('productDialog').showModal()}
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.category){active=b.dataset.category;draw()}if(b.dataset.add){change(+b.dataset.add,1);if($('productDialog').open)$('productDialog').close()}if(b.dataset.remove)change(+b.dataset.remove,-1);if(b.dataset.detail)showDetail(+b.dataset.detail);if(b.dataset.close)$(b.dataset.close).close()});
-$('openCart').onclick=showCart;$('dockCart').onclick=showCart;$('search').oninput=draw;$('mode').onchange=()=>{$('address').hidden=$('mode').value!=='Entrega'};
-$('finish').onclick=()=>{if(!items.some(p=>basket[p.id]>0)){$('status').textContent='Adicione produtos à sacola.';return}if(!$('customer').value.trim()||($('mode').value==='Entrega'&&!$('address').value.trim())){$('status').textContent='Preencha os dados do pedido.';return}$('status').textContent='Prévia concluída. O envio será ativado após cadastrar o WhatsApp oficial da Saborella.'};
+function showDetail(id){const p=items.find(p=>p.id===id);if(!p)return;const customize=p.cat==='Lanches';$('productDetail').innerHTML=`<div class="detail ${customize?'custom-detail':''}"><div class="large-photo food ${p.photo}" role="img" aria-label="${p.name}"></div><h3>${p.name}</h3><p>${p.desc}</p><strong class="price">${p.price===null?'Sob consulta':money(p.price)}</strong>${customize?`<div class="extras-panel"><h4>Quer deixar seu lanche ainda melhor?</h4><p>Adicionais opcionais. Escolha os que desejar.</p>${extras.map(x=>`<label class="extra-option"><input type="checkbox" name="lancheExtra" value="${x.id}"><span>${x.name}</span><b>+ ${money(x.price)}</b></label>`).join('')}</div><button class="btn full" data-confirm="${p.id}" id="confirmLanche">Adicionar à sacola · ${money(p.price)}</button>`:p.price===null?`<a class="btn full" href="${contact(p.name)}" target="_blank" rel="noopener" style="margin-top:15px">Consultar valor</a>`:`<button class="btn full" data-confirm="${p.id}" style="margin-top:15px">Adicionar à sacola</button>`}</div>`;if(!$('productDialog').open)$('productDialog').showModal()}
+const chosenExtras=()=>Array.from(document.querySelectorAll('input[name="lancheExtra"]:checked')).map(x=>Number(x.value)).sort((a,b)=>a-b);
+$('productDetail').addEventListener('change',()=>{const btn=$('confirmLanche');if(!btn)return;const p=items.find(x=>x.id===Number(btn.dataset.confirm));btn.textContent='Adicionar à sacola · '+money(p.price+chosenExtras().reduce((s,id)=>s+(extras.find(x=>x.id===id)?.price||0),0))});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.category){active=b.dataset.category;draw()}if(b.dataset.add){const p=items.find(x=>x.id===Number(b.dataset.add));if(p?.cat==='Lanches')showDetail(p.id);else if(p)change(p.id,1)}if(b.dataset.confirm){const p=items.find(x=>x.id===Number(b.dataset.confirm));if(p){const add=p.cat==='Lanches'?chosenExtras():[];change(String(p.id)+(add.length?':'+add.join(','):''),1);$('productDialog').close()}}if(b.dataset.line)change(b.dataset.line,Number(b.dataset.delta));if(b.dataset.detail)showDetail(+b.dataset.detail);if(b.dataset.close)$(b.dataset.close).close()});
+$('dockCart').onclick=showCart;
+const selected=name=>document.querySelector(`input[name="${name}"]:checked`)?.value||'';
+const field=id=>$(id).value.trim();
+function checkoutFields(){const mode=selected('mode'),payment=selected('payment');$('addressFields').hidden=mode!=='Delivery';$('localInfo').hidden=mode!=='Local';$('number').disabled=$('noNumber').checked;$('referenceBlock').hidden=!$('noNumber').checked;$('pixInfo').hidden=payment!=='Pix';$('cashInfo').hidden=payment!=='Dinheiro';$('cardInfo').hidden=payment!=='Cartão';$('changeFields').hidden=selected('change')!=='Sim';}
+$('cart').addEventListener('change',checkoutFields);
+$('finish').onclick=()=>{const status=$('status'),mode=selected('mode'),payment=selected('payment'),lines=cartLines();if(!lines.length){status.textContent='Adicione produtos à sacola.';return}if(!field('customer')){status.textContent='Informe seu nome.';return}if(!mode){status.textContent='Escolha DELIVERY ou LOCAL.';return}if(mode==='Delivery'&&(!field('street')||!field('district')||!field('city')||($('noNumber').checked?!field('reference'):!field('number')))){status.textContent='Preencha todos os campos obrigatórios do endereço.';return}if(!payment){status.textContent='Escolha uma forma de pagamento.';return}const total=lines.reduce((s,l)=>s+l.qty*l.unit,0);if(payment==='Dinheiro'&&selected('change')==='Sim'&&(!field('changeAmount')||Number(field('changeAmount'))<total)){status.textContent='Informe um valor de troco igual ou superior ao total.';return}const order=lines.map(l=>`${l.qty}x ${l.p.name} — ${money(l.qty*l.unit)}${l.add.length?'\n   Adicionais por lanche: '+l.add.map(x=>x.name+' ('+money(x.price)+')').join(', '):''}`).join('\n');const address=mode==='Delivery'?`\nEndereço: ${field('street')}, ${$('noNumber').checked?'s/n — '+field('reference'):field('number')} — ${field('district')}, ${field('city')}${field('complement')?' — '+field('complement'):''}`:'';const pay=payment==='Dinheiro'?'Dinheiro — '+(selected('change')==='Sim'?'troco para '+money(Number(field('changeAmount'))):'sem troco'):payment==='Cartão'?'Cartão — '+selected('cardType'):'Pix';const msg=`*NOVO PEDIDO — SABORELLA*\nCliente: ${field('customer')}\nRecebimento: ${mode}${address}\n\n*PRODUTOS*\n${order}\n\n*TOTAL DOS PRODUTOS: ${money(total)}*\n${mode==='Delivery'?'Taxa de entrega: a confirmar\n':''}Pagamento: ${pay}`;window.open('https://wa.me/5544997733199?text='+encodeURIComponent(msg),'_blank','noopener');status.textContent='Pedido preparado para envio pelo WhatsApp.'};
 let deferred;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('install').hidden=false});$('install').onclick=async()=>{if(deferred){await deferred.prompt();deferred=null;$('install').hidden=true}};
-if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});draw();
+draw();
+
+

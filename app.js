@@ -140,7 +140,7 @@ draw();
 
 
 function cfPhone(v){let n=String(v||'').replace(/\D/g,'');if(n.length===12||n.length===13){if(!n.startsWith('55'))return '';n=n.slice(2)}return /^[1-9][0-9][0-9]{8,9}$/.test(n)?n:''}
-function installClickFoodProfile({key,read,save,remove,apply,header='header',city='',fixedCity=false,allowPickup=false}) {
+function installClickFoodProfile({key,read,save,remove,apply,header='.head-actions',city='',fixedCity=false,allowPickup=false}) {
   const get=()=>{try{return read?read():JSON.parse(localStorage.getItem(key)||'null')}catch{return null}};
   const put=p=>save?save(p):localStorage.setItem(key,JSON.stringify(p));
   const del=()=>remove?remove():localStorage.removeItem(key);
@@ -160,4 +160,4 @@ function installClickFoodProfile({key,read,save,remove,apply,header='header',cit
 
 
 
-const cfSab=installClickFoodProfile({key:'saborella-customer-profile-v1',city:'Campina da Lagoa',apply:p=>{if(!p)return;$('customer').value=p.name;for(const n of ['street','number','district','city','reference','complement'])$(n).value=p[n]||'';$('noNumber').checked=p.noNumber;checkoutFields()}});
+const cfSab=installClickFoodProfile({header:'.head-actions',key:'saborella-customer-profile-v1',city:'Campina da Lagoa',apply:p=>{if(!p)return;$('customer').value=p.name;for(const n of ['street','number','district','city','reference','complement'])$(n).value=p[n]||'';$('noNumber').checked=p.noNumber;checkoutFields()}});

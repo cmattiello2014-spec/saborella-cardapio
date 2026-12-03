@@ -148,3 +148,23 @@ dialog,.checkout-panel,.field,.choice span,.extra-option{background:#fff;color:#
 .hero .hero-photo.hero-video::after{display:block;content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to right,#07563833,transparent 24%,transparent 76%,#07563822)}
 @media(max-width:700px){.hero .hero-layout{display:grid;width:calc(100% - 28px);grid-template-columns:minmax(0,1fr) minmax(0,.75fr);gap:10px;padding:16px 0}.hero h1{font-size:clamp(25px,5.4vw,36px);letter-spacing:-.9px}.hero .eyebrow{font-size:8px;letter-spacing:.7px}.hero-description{font-size:11px;line-height:1.35;margin-bottom:8px}.hero-copy .instagram-cta{padding:5px 6px;gap:5px}.hero-copy .instagram-icon{width:25px;height:25px}.hero-copy .instagram-copy strong{font-size:10px}.hero-copy .instagram-copy small{font-size:9px}.hero-copy .instagram-tap{display:none}.hero-copy .store-address{font-size:9px;line-height:1.35;margin-top:8px}.hero .hero-photo.hero-video video{max-height:170px;opacity:.78;mask-image:linear-gradient(to right,transparent,#000 15%,#000 85%,transparent)}}
 @media(max-width:390px){.hero .hero-layout{grid-template-columns:minmax(0,1fr) minmax(0,.64fr)}.hero h1{font-size:25px}.hero-copy .instagram-copy strong{font-size:9px}}
+
+/* Saborella — fundo verde sofisticado e vídeo em faixa integrada */
+body{background:radial-gradient(ellipse at 15% 12%,#225b41 0%,transparent 48%),radial-gradient(ellipse at 90% 55%,#17442f 0%,transparent 52%),#092c20;color:#eaf8ef;background-attachment:fixed}
+.header{background:linear-gradient(110deg,#063725,#104b34);border-color:#386b50;color:#f2fff5}.header .brand strong{color:#ff6265}.header .brand small,.header .brand small i{color:#edf8e9}.head-actions .cf-profile-button{background:#1b513a;color:#fff;border-color:#78a78b}
+.hero{background:linear-gradient(105deg,#083c2a,#105d3e 58%,#0b3728);position:relative}
+.hero .hero-layout{position:relative;display:flex;align-items:center;width:min(1200px,calc(100% - 36px));min-height:264px;padding:20px 0;isolation:isolate;gap:0}
+.hero .hero-copy{width:47%;padding:4px 0;z-index:3}
+.hero .hero-photo.hero-video{position:absolute!important;inset:0 0 0 auto;width:57%!important;height:100%!important;min-height:0;overflow:hidden;z-index:1;margin:0!important;mask-image:none!important;background:none!important;display:flex;align-items:center;justify-content:flex-end}
+.hero .hero-photo.hero-video video{position:static;width:100%;height:100%;max-height:none;object-fit:contain;object-position:right center;opacity:1;mask-image:none;filter:none}
+.hero .hero-photo.hero-video::after{display:block;position:absolute;inset:0;content:"";pointer-events:none;background:linear-gradient(90deg,#0d5037 0%,#0d5037c9 8%,#0d503735 22%,transparent 40%)}
+.hero h1{font-size:clamp(32px,4.2vw,51px)}.hero .hero-copy .instagram-cta{background:#d6ead9;border-color:#85b59a}
+main.wrap{background:linear-gradient(145deg,#143d2b,#0b3022);border-color:#3c7253;box-shadow:0 12px 38px #04170e50;color:#eef9ef}
+.spotlight{background:linear-gradient(120deg,#1c6242,#0b482e);border:1px solid #477c59}
+.featured-card,.product,.advantages article,.acai-builder{background:linear-gradient(145deg,#e1efe2,#c8dfcc);border-color:#8fb89c;color:#173e2b}
+.category{background:#1a5138;border-color:#4b7c58;color:#edf9ed}.category:hover{background:#276949}.category.active{background:#bd2028;color:#fff;border-color:#f29291}
+.category .circle,.circle.food,.category.active .circle{background-color:#d9eadb}
+.category-heading h2,.section-head h2,.menu-group-title{color:#f1fbef}.category-heading .eyebrow,.section-head .eyebrow,.demo,#count{color:#b4d7bc}.menu,.menu-group-title{border-color:#4b7c58}
+.dock{background:linear-gradient(110deg,#0a3725,#124a33);border-color:#457a59;color:#fff}.dock #total{color:#f1fff1}.dock small,.dock .muted{color:#c6e3ce}
+footer{background:#08281b;color:#d2e9d6}.footer .brand strong{color:#ff6265}.footer .brand small{color:#cfe6d3}
+@media(max-width:700px){.hero .hero-layout{width:calc(100% - 24px);min-height:178px;padding:12px 0}.hero .hero-copy{width:52%}.hero .hero-photo.hero-video{width:54%!important}.hero .hero-photo.hero-video::after{background:linear-gradient(90deg,#0d5037 0%,#0d503775 20%,transparent 45%)}.hero h1{font-size:clamp(24px,5.5vw,36px)}.hero-description{font-size:10px}.hero .hero-copy .instagram-cta{padding:4px 5px}.hero .hero-copy .store-address{font-size:9px}}

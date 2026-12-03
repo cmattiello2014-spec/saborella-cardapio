@@ -4,8 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#075638">
+<link rel="manifest" href="manifest.webmanifest?v=pro4"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="description" content="Conheça o cardápio da Saborella Sorveteria & Conveniência.">
-  <link rel="stylesheet" href="style.css?v=hero3">
+  <link rel="stylesheet" href="style.css?v=pro4">
   
   
   
@@ -15,12 +16,12 @@
   <title>Saborella | Sabores para cada momento</title>
 </head>
 <body>
-  <div class="topline">SABORELLA <span>•</span> UM SABOR PARA CADA MOMENTO</div>
+  <div class="topline"><span class="install-copy">Tenha a Saborella na sua tela</span><button type="button" class="install" id="install"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> Instalar aplicativo</button></div>
   <header class="header">
     <div class="wrap head-inner">
       <a class="brand" href="#" aria-label="Saborella, início"><strong>Saborella</strong><small>SORVETERIA <i>&amp;</i> CONVENIÊNCIA</small></a>
       
-      <div class="head-actions"><img class="clickfood-brand" src="clickfood.webp" alt="ClickFood — Click Forge"><button class="install" id="install" hidden>Instalar app</button></div>
+      <div class="head-actions"><img class="clickfood-brand" src="clickfood.webp" alt="ClickFood — Click Forge"></div>
     </div>
   </header>
   <section class="hero">
@@ -41,9 +42,9 @@
     </div>
   </section>
   <main class="wrap" id="cardapio">
-    <section class="spotlight" id="destaques"><div class="spotlight-head"><div><p class="eyebrow">ESCOLHAS DA CASA</p><h2>Uma vontade irresistível.</h2></div><a href="#menu-categories" class="text-link">Ver cardápio completo</a></div><div id="featured" class="featured-grid"></div></section>
+    
     <div id="menu-categories"></div>
-    <div class="category-heading"><div><p class="eyebrow">ESCOLHA SEU FAVORITO</p><h2>O que dá vontade hoje?</h2></div></div>
+    <div class="category-heading"><div><p class="eyebrow">CARDÁPIO DIGITAL</p><h2>Escolha sua categoria</h2></div></div>
     <div class="categories" id="categories"></div>
     <section id="lista-produtos" class="menu">
       <div class="section-head"><div><p class="eyebrow">NOSSO CARDÁPIO</p><h2 id="heading">Sabores em destaque</h2></div><span id="count"></span></div>
@@ -65,7 +66,8 @@
     <div class="checkout-panel" id="cashInfo" hidden><label>Precisa de troco?</label><div class="choice-grid"><label class="choice compact"><input type="radio" name="change" value="Nao" checked><span>Não</span></label><label class="choice compact"><input type="radio" name="change" value="Sim"><span>Sim</span></label></div><div id="changeFields" hidden><label for="changeAmount">Troco para quanto?</label><input class="field" id="changeAmount" type="number" min="0" step="0.01" placeholder="R$ 0,00"></div></div>
     <div class="checkout-panel" id="cardInfo" hidden><strong>Pagamento com cartão</strong><p>Escolha crédito ou débito.</p><div class="choice-grid"><label class="choice compact"><input type="radio" name="cardType" value="Crédito" checked><span>Crédito</span></label><label class="choice compact"><input type="radio" name="cardType" value="Débito"><span>Débito</span></label></div></div>
     <button class="btn full" id="finish">Enviar pedido pelo WhatsApp</button><p id="status" role="status"></p></dialog>
-  <script src="app.js?v=verde1"></script>
+  <dialog id="installDialog" class="install-dialog"><button class="close" data-close="installDialog" aria-label="Fechar">×</button><h2>Instale a Saborella</h2><p id="installInstructions"></p><button type="button" class="btn full" data-close="installDialog">Entendi</button></dialog>
+<script src="app.js?v=pro4"></script>
 <script src="clickfood.js?v=verde1"></script>
 </body>
 </html>

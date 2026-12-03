@@ -96,8 +96,6 @@ for(const p of extras)delete basket[p.id];
 const $=id=>document.getElementById(id);
 const money=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 function draw(){
- const featured=items.filter(p=>['X-Saborella','Batata completa','Milkshake 500 ml'].includes(p.name));
- $('featured').innerHTML=featured.map(p=>`<article class="featured-card"><button class="featured-photo food ${p.photo}" data-detail="${p.id}" aria-label="Ver ${p.name}"></button><div class="featured-copy"><small>${p.cat}</small><h3>${p.name}</h3><strong>${money(p.price)}</strong><button class="featured-add" data-add="${p.id}" aria-label="Adicionar ${p.name}">Adicionar +</button></div></article>`).join('');
  $('categories').innerHTML=categories.map(c=>`<button class="category ${c.name===active?'active':''}" data-category="${c.name}"><span class="circle ${c.name==='Todos'?'all-circle':'food '+c.className}">${c.name==='Todos'?'S':''}</span>${c.name}</button>`).join('');
  if(active==='Açaí'){
  $('heading').textContent='Açaí';$('count').textContent='Monte seu açaí';
@@ -128,7 +126,15 @@ const field=id=>$(id).value.trim();
 function checkoutFields(){const mode=selected('mode'),payment=selected('payment');$('addressFields').hidden=mode!=='Delivery';$('localInfo').hidden=mode!=='Local';$('number').disabled=$('noNumber').checked;$('referenceBlock').hidden=!$('noNumber').checked;$('pixInfo').hidden=payment!=='Pix';$('cashInfo').hidden=payment!=='Dinheiro';$('cardInfo').hidden=payment!=='Cartão';$('changeFields').hidden=selected('change')!=='Sim';}
 $('cart').addEventListener('change',checkoutFields);
 $('finish').onclick=()=>{const status=$('status'),mode=selected('mode'),payment=selected('payment'),lines=cartLines();if(!lines.length){status.textContent='Adicione produtos à sacola.';return}if(!field('customer')){status.textContent='Informe seu nome.';return}if(!mode){status.textContent='Escolha DELIVERY ou LOCAL.';return}if(mode==='Delivery'&&(!field('street')||!field('district')||!field('city')||($('noNumber').checked?!field('reference'):!field('number')))){status.textContent='Preencha todos os campos obrigatórios do endereço.';return}if(!payment){status.textContent='Escolha uma forma de pagamento.';return}const total=lines.reduce((s,l)=>s+l.qty*l.unit,0);if(payment==='Dinheiro'&&selected('change')==='Sim'&&(!field('changeAmount')||Number(field('changeAmount'))<total)){status.textContent='Informe um valor de troco igual ou superior ao total.';return}const order=lines.map(l=>`${l.qty}x ${l.p.name} — ${money(l.qty*l.unit)}${l.add.length?'\n   Adicionais por lanche: '+l.add.map(x=>x.name+' ('+money(x.price)+')').join(', '):''}`).join('\n');const address=mode==='Delivery'?`\nEndereço: ${field('street')}, ${$('noNumber').checked?'s/n — '+field('reference'):field('number')} — ${field('district')}, ${field('city')}${field('complement')?' — '+field('complement'):''}`:'';const pay=payment==='Dinheiro'?'Dinheiro — '+(selected('change')==='Sim'?'troco para '+money(Number(field('changeAmount'))):'sem troco'):payment==='Cartão'?'Cartão — '+selected('cardType'):'Pix';const msg=`*NOVO PEDIDO — SABORELLA*\nCliente: ${field('customer')}\nRecebimento: ${mode}${address}\n\n*PRODUTOS*\n${order}\n\n*TOTAL DOS PRODUTOS: ${money(total)}*\n${mode==='Delivery'?'Taxa de entrega: a confirmar\n':''}Pagamento: ${pay}`;window.open('https://wa.me/5544997733199?text='+encodeURIComponent(msg),'_blank','noopener');status.textContent='Pedido preparado para envio pelo WhatsApp.'};
-let deferred;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('install').hidden=false});$('install').onclick=async()=>{if(deferred){await deferred.prompt();deferred=null;$('install').hidden=true}};
+let deferred;
+const installButton=$('install');
+const installed=()=>window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const refreshInstall=()=>{installButton.hidden=installed()};
+refreshInstall();
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;refreshInstall()});
+window.addEventListener('appinstalled',()=>{deferred=null;installButton.hidden=true});
+installButton.onclick=async()=>{if(deferred){try{await deferred.prompt();await deferred.userChoice;deferred=null;refreshInstall();return}catch{deferred=null}}const ios=/iPad|iPhone|iPod/i.test(navigator.userAgent)||(/Mac/i.test(navigator.userAgent)&&navigator.maxTouchPoints>1);$('installInstructions').textContent=ios?'No Safari, toque no botão Compartilhar e depois em Adicionar à Tela de Início. Se estiver em outro navegador, abra o cardápio no Safari.':'Abra este cardápio no Chrome ou Edge, toque no menu do navegador (⋮) e selecione Instalar aplicativo ou Adicionar à tela inicial. Se essa opção não aparecer, abra o link diretamente no navegador do celular.';$('installDialog').showModal()};
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 draw();
 
 

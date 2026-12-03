@@ -236,3 +236,5 @@ main.wrap{background:#e6e4d6;color:#20352a;border:1px solid #aeb9a3;border-radiu
  .acai-builder{display:grid}.acai-builder .card-add{width:100%}.dock{padding:8px 12px}.dock .btn{padding:10px 14px}
 }
 @media(max-width:360px){.clickfood-brand{width:49px}.product-photo{width:82px;flex-basis:82px}.hero .hero-layout{height:104px!important}.hero .hero-photo.hero-video,.hero .hero-photo.hero-video video{max-height:104px!important}.hero h1{font-size:20px}.hero-contact .store-address{font-size:8px}}
+
+.hero-contact .instagram-cta{flex:0 0 auto;min-width:0;max-width:110px}.hero-contact .instagram-icon{flex:0 0 23px;display:grid;place-items:center}.hero-contact .instagram-icon svg{width:14px!important;height:14px!important;display:block}.hero-contact .store-address{flex:1;min-width:0}.hero-contact .instagram-copy{display:block;white-space:nowrap}.hero-contact .instagram-copy strong{line-height:1;font-size:11px}@media(max-width:700px){.hero-contact .instagram-icon{flex:0 0 18px}.hero-contact .instagram-icon svg{width:12px!important;height:12px!important}.hero-contact .instagram-copy strong{font-size:10px}.hero-contact .instagram-cta{max-width:85px;gap:4px}}

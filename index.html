@@ -45,7 +45,7 @@
         
         
       </div>
-      <div class="hero-photo hero-video"><video autoplay loop muted playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-label="Sorvete sendo servido no pote" src="assets/saborella-14.mp4"></video></div>
+      <div class="hero-photo hero-video"><video id="bannerVideo" autoplay muted playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-label="Sorvete sendo servido no pote" src="assets/saborella-14.mp4"></video></div>
     </div>
     <div class="hero-contact wrap"><p class="store-address">📍 Campina da Lagoa · Rua General Osório, Nº 400</p><a class="instagram-cta" href="https://www.instagram.com/sorveteriasaborela/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
           <span class="instagram-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span>
@@ -96,5 +96,7 @@ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;
 d.querySelector('.cf-copy').onclick=async()=>{const u=new URL(location.pathname,location.origin).href;try{await navigator.clipboard.writeText(u);feedback.textContent='Link copiado! Abra no Safari ou Chrome.'}catch{feedback.textContent='Copie este endereço: '+u}};
 const selectors=script.dataset.trigger||'#installApp,#install,#dockInstall,#installBtn,#installButton,.install-banner button,.install-banner[onclick],button[data-install]';if(!document.querySelector(selectors)){const b=document.createElement('button');b.type='button';b.dataset.install='';b.textContent='📲 Como instalar o aplicativo';b.style.cssText='display:block;margin:12px auto;padding:12px 20px;border:1px solid '+accent+';border-radius:999px;background:#191713;color:#fff;font:700 15px system-ui;cursor:pointer';const header=document.querySelector('header');if(header)header.after(b);else document.body.prepend(b)}document.addEventListener('click',e=>{if(e.target.closest(selectors)&&!d.contains(e.target)){e.preventDefault();e.stopImmediatePropagation();open()}},true);
 })();</script>
-</body>
+<script>
+(()=>{const v=document.getElementById('bannerVideo');if(!v)return;const clips=[['assets/saborella-14.mp4','Sorvete'],['assets/banner-hamburguer.mp4','Hambúrguer'],['assets/banner-acai.mp4','Açaí']];let i=0,failures=0;function advance(){i=(i+1)%clips.length;v.src=clips[i][0];v.setAttribute('aria-label',clips[i][1]);v.load();v.play().catch(()=>{})}v.addEventListener('ended',()=>{failures=0;advance()});v.addEventListener('error',()=>{if(++failures<clips.length)advance()});v.addEventListener('playing',()=>{failures=0});v.muted=true;v.playsInline=true;v.play().catch(()=>{})})();
+</script></body>
 </html>

@@ -114,10 +114,15 @@ function draw(){
  const list=items.filter(p=>p.cat===active);
  $('heading').textContent=active;
  $('count').textContent=list.length+' produtos';
+ if(active==='Açaí'){
+  $('count').textContent='3 tamanhos';
+  $('grid').innerHTML=`<article style="grid-column:1/-1;overflow:hidden;border-radius:16px;background:#faf8ef"><img src="https://upload.wikimedia.org/wikipedia/commons/e/e1/Acai_bowl_-_A%C3%A7a%C3%AD_na_tigela.jpg" alt="Açaí cremoso servido com granola e banana" style="display:block;width:100%;height:clamp(155px,28vw,260px);object-fit:cover"><div style="padding:16px"><h3>Escolha o tamanho do seu açaí</h3><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0">${list.map(p=>`<button type="button" class="btn" style="padding:12px 4px;min-width:0;background:#15503a;color:white" data-detail="${p.id}"><strong style="display:block">${p.name.replace('Açaí ','')}</strong>${money(p.price)}</button>`).join('')}</div><small style="grid-column:1/-1">Foto ilustrativa: <a href="https://commons.wikimedia.org/wiki/File:Acai_bowl_-_A%C3%A7a%C3%AD_na_tigela.jpg">chahayes</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></small></div></article>`;
+  update();return;
+ }
  const card=p=>`<article class="product ${p.photo?'':'compact-product'}">${p.photo?`<button data-detail="${p.id}" class="product-photo food ${p.photo}" aria-label="Ampliar foto de ${p.name}"></button>`:''}<div class="product-body"><h3>${p.name}</h3><p>${p.desc}</p><strong class="price">${p.price===null?'Sob consulta':money(p.price)}</strong>${p.price===null?`<a class="card-add consult" href="${contact(p.name)}" target="_blank" rel="noopener">Consultar valor</a>`:`<button class="card-add" data-add="${p.id}">+ Adicionar</button>`}</div></article>`;
  const groups=[...new Set(list.map(p=>p.group))];
  $('grid').innerHTML=groups.map(group=>`${group?`<h3 class="menu-group-title">${group}</h3>`:''}${list.filter(p=>p.group===group).map(card).join('')}`).join('')||'<p>Nenhum produto encontrado.</p>';
- if(active==='Açaí') $('grid').insertAdjacentHTML('beforeend','<small style="grid-column:1/-1">Foto ilustrativa: <a href="https://commons.wikimedia.org/wiki/File:Acai_bowl_-_A%C3%A7a%C3%AD_na_tigela.jpg">chahayes</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></small>');
+
  update();
 }
 const contact=name=>`https://wa.me/5544997733199?text=${encodeURIComponent('Olá! Gostaria de consultar o valor de '+name+'.')}`;

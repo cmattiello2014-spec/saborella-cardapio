@@ -262,3 +262,10 @@ main.wrap{background:#e6e4d6;color:#20352a;border:1px solid #aeb9a3;border-radiu
 .hero .hero-layout .hero-copy h1,.hero .hero-layout .hero-copy p{text-align:left!important;margin-left:0!important;margin-right:auto!important}
 @media(max-width:700px){.header .head-inner{min-height:76px!important;gap:8px!important;padding:5px 0!important}.header .brand strong{font-size:clamp(31px,8.6vw,42px)!important;letter-spacing:-1.3px!important}.header .brand small{font-size:clamp(6px,1.7vw,8px)!important;letter-spacing:.5px!important}.header .head-actions .clickfood-brand{width:82px!important;height:29px!important}.header .head-actions #cf-profile-button{font-size:10px!important;padding:5px 7px!important}.hero .hero-layout .hero-copy{padding-left:12px!important;padding-right:0!important;width:72%!important;text-align:left!important}.hero .hero-layout .hero-copy h1{margin:0!important}.hero .hero-layout .hero-copy .eyebrow{margin:0 0 5px!important}}
 @media(max-width:350px){.header .brand strong{font-size:30px!important}.header .head-actions .clickfood-brand{width:73px!important}.header .head-actions #cf-profile-button{font-size:9px!important;padding:5px 6px!important}}
+
+/* Destaques Saborella */
+#cart #addressFields.checkout-required{background:#e1eee5!important;border:1px solid #77a38a!important;border-left:4px solid #12543d!important;padding:14px!important;border-radius:10px!important}
+#cart #addressFields .field{background:#fff!important;border:1px solid #8baa98!important}
+#cart #addressFields h3{font-size:17px!important;color:#123e2e!important}
+main#cardapio.wrap{background-color:#dce7d9!important;background-image:url("assets/menu-pattern.svg"),linear-gradient(135deg,#eff3e5 0%,#d6e3d2 52%,#e7e9d9 100%)!important;background-size:180px 180px,100% 100%!important;background-repeat:repeat,no-repeat!important;background-blend-mode:multiply,normal!important}
+main#cardapio .product{background:#f7f5ed!important;border-color:#b8c8b7!important}

@@ -281,3 +281,13 @@ main#cardapio .product{background:#f7f5ed!important;border-color:#b8c8b7!importa
 .acai-size-button span{font-size:15px}
 @media(max-width:700px){.categories{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.category{font-size:12px;min-height:64px;padding:7px 4px}.category .circle,.category.active .circle{width:32px;height:32px}}
 @media(max-width:480px){.acai-size-options{grid-template-columns:1fr}.acai-size-options .acai-size-button{flex-direction:row;justify-content:space-between;min-height:51px;padding:13px 16px}.acai-menu-photo{height:auto;max-height:260px}}
+
+.food.new-ice-0,.food.new-ice-1,.food.new-ice-2,.food.new-ice-3{background-image:url('assets/sorvetes-saborella-novos.png');background-size:200% 200%;background-repeat:no-repeat}
+.food.new-ice-0{background-position:0 0}.food.new-ice-1{background-position:100% 0}.food.new-ice-2{background-position:0 100%}.food.new-ice-3{background-position:100% 100%}
+.location-box{margin-top:14px;padding-top:12px;border-top:1px solid #b2c9bc}.location-box small{display:block;margin-top:7px;color:#426153}.location-box #locationStatus{margin:6px 0;color:#15503a;font-size:13px}.location-box #removeLocation{background:none;border:0;text-decoration:underline;color:#a51d2c;padding:4px 0}.location-box .location-button{background:#15503a;color:white}
+.promo-gift{display:grid;gap:5px;margin:12px 0;padding:12px;border:1px solid #88b39c;border-radius:10px;background:#eff7ed;color:#164531}
+dialog.weekend-promo{position:fixed;inset:0;margin:auto;box-sizing:border-box;width:min(480px,calc(100% - 24px));max-height:90dvh;padding:0;overflow:auto;border:0;border-radius:18px;background:#f9f3e7;color:#143c2a;box-shadow:0 20px 70px #08160c80}
+.weekend-promo::backdrop{background:#061b12a6}.weekend-promo #promoClose{position:absolute;top:10px;right:10px;border:0;border-radius:50%;width:36px;height:36px;background:#f8efe0;color:#143c2a;font-size:25px;line-height:1;z-index:2}
+.promo-copy{background:#143e2d;color:white;padding:24px 26px 20px}.promo-copy .promo-date{font-size:11px;font-weight:800;letter-spacing:.12em;margin:0 36px 12px 0;color:#e8d6ac}.promo-copy h2{font:700 clamp(26px,6vw,38px)/1.04 Georgia,serif;margin:0 0 14px;max-width:350px;color:#fff8df}.promo-copy p{margin:0 0 5px}.promo-highlight{display:block;font-weight:900;font-size:clamp(22px,5vw,30px);color:#f1d397;line-height:1.15}
+.weekend-promo img{display:block;width:100%;max-height:240px;object-fit:contain;background:#f5e9d8}.promo-bottom{padding:16px 22px 20px;display:grid;gap:12px}.promo-bottom small{font-size:12px;line-height:1.4}.promo-bottom button{background:#b82130;color:white;font-weight:800;min-height:46px}
+@media(max-width:400px){.promo-copy{padding:20px 18px 16px}.weekend-promo img{max-height:205px}}

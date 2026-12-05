@@ -1,1 +1,16 @@
-const CACHE='saborella-v28-pedidos';const CORE=['./','index.html','style.css?v=pedidos28','app.js?v=pedidos28','clickfood.js?v=verde1','clickfood.webp','manifest.webmanifest?v=pro4','icon.svg','icon-192.png','icon-512.png'];self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting())));self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(xs=>Promise.all(xs.filter(x=>x.startsWith('saborella-')&&x!==CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==self.location.origin||r.headers.has('range')||r.destination==='video')return;e.respondWith(fetch(r).then(res=>{if(res.ok){const copy=res.clone();caches.open(CACHE).then(c=>c.put(r,copy)).catch(()=>{})}return res}).catch(async()=>{const cached=await caches.match(r);if(cached)return cached;if(r.mode==='navigate')return caches.match('./');return Response.error()}))});
+const CACHE='saborella-v29-tecnico';
+const CORE=['./','index.html','style.css?v=tech29','app.js?v=tech29','install-app.js?v=tech29','banner.js?v=tech29','clickfood.webp','manifest.webmanifest?v=pro4','icon.svg','icon-192.png','icon-512.png'];
+self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting())));
+self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('saborella-')&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',event=>{
+ const request=event.request,url=new URL(request.url);
+ if(request.method!=='GET'||url.origin!==self.location.origin||url.pathname.includes('/api/')||request.headers.has('range')||request.destination==='video')return;
+ const isAsset=['style','script','image','font','manifest'].includes(request.destination);
+ if(!isAsset&&request.mode!=='navigate')return;
+ event.respondWith((async()=>{
+  const cache=await caches.open(CACHE);
+  if(isAsset){const saved=await cache.match(request);if(saved)return saved}
+  try{const response=await fetch(request);if(response.ok&&response.type==='basic')await cache.put(request,response.clone());return response}
+  catch{const saved=await cache.match(request);if(saved)return saved;if(request.mode==='navigate')return (await cache.match('./'))||Response.error();return Response.error()}
+ })());
+});

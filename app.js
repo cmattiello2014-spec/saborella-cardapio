@@ -117,7 +117,7 @@ for(const p of extras)delete basket[p.id];
 const $=id=>document.getElementById(id);
 const money=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 function draw(){
- $('categories').innerHTML=categories.map(c=>`<button class="category ${c.name===active?'active':''}" data-category="${c.name}"><span class="circle ${c.name==='Todos'?'all-circle':'food '+c.className}">${c.name==='Todos'?'S':c.name==='Destilados'?'🥃':''}</span>${c.name}</button>`).join('');
+ $('categories').innerHTML=categories.map(c=>`<button class="category ${c.name===active?'active':''}" data-category="${c.name}"><span class="circle ${c.name==='Todos'?'all-circle':'food '+c.className}">${c.name==='Todos'?'S':''}</span>${c.name}</button>`).join('');
  const list=items.filter(p=>p.cat===active);
  $('heading').textContent=active;
  $('count').textContent=list.length+' produtos';

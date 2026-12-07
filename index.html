@@ -85,5 +85,29 @@
 <script src="app.js?v=tech29" defer></script>
 
 <script src="install-app.js?v=tech29" data-store="Saborella" data-accent="#78dca1" data-trigger="#install,button[data-install]" defer></script>
-<script src="banner.js?v=tech29" defer></script></body>
+<script src="banner.js?v=tech29" defer></script>
+<script id="clickfood-demo-touches">
+(() => {
+  if (new URLSearchParams(location.search).get('demo') !== '1') return;
+  const style = document.createElement('style');
+  style.textContent = '.cf-demo-touch{position:fixed!important;inset:auto!important;margin:0!important;padding:0!important;width:44px!important;height:44px!important;box-sizing:border-box!important;border:3px solid #ff811c!important;border-radius:50%!important;background:rgba(255,129,28,.28)!important;box-shadow:0 0 0 2px #fff,0 0 8px #2228!important;pointer-events:none!important;z-index:2147483647!important;animation:cfDemoPulse .65s ease-out forwards!important}@keyframes cfDemoPulse{0%{transform:scale(.65);opacity:1}35%{transform:scale(1);opacity:1}100%{transform:scale(1.35);opacity:0}}';
+  document.head.append(style);
+  document.addEventListener('pointerdown', event => {
+    if (event.button !== 0 || !event.isPrimary) return;
+    const dot = document.createElement('div');
+    dot.className = 'cf-demo-touch';
+    dot.setAttribute('aria-hidden', 'true');
+    const dialog = event.target instanceof Element ? event.target.closest('dialog[open]') : null;
+    dot.style.left = (event.clientX - 22) + 'px';
+    dot.style.top = (event.clientY - 22) + 'px';
+    (dialog || document.body).append(dot);
+    if (typeof dot.showPopover === 'function') {
+      dot.setAttribute('popover','manual');
+      try { dot.showPopover(); } catch (_) { dot.removeAttribute('popover'); }
+    }
+    setTimeout(() => dot.remove(), 680);
+  }, {capture:true, passive:true});
+})();
+</script>
+</body>
 </html>

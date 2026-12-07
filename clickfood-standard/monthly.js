@@ -1,0 +1,27 @@
+(()=>{
+ const root=document.createElement('section');root.className='daily-summary';root.innerHTML='<h2>Relat�rio mensal de vendas</h2><div class="toolbar"><label>M�s <input type="month" id="reportMonth"></label><button type="button" id="reportLoad">Consultar m�s</button><label>Gr�fico <select id="reportMetric"><option value="value">Valor dos produtos</option><option value="units">Unidades vendidas</option><option value="orders">Pedidos</option></select></label><label>Produto <select id="reportProduct"><option value="">Todos os produtos</option></select></label></div><p id="reportStatus" role="status"></p><div id="reportTotals" class="daily-grid"></div><h3>Vendas dia a dia</h3><div id="reportChart" class="month-chart"></div><h3>Produtos mais vendidos</h3><div id="reportRanking" class="month-ranking"></div><p class="daily-note">Pedidos conclu�dos, sem cancelados. Valores dos produtos, sem taxa de entrega.</p>';const dialog=document.createElement('dialog');dialog.id='salesReportDialog';dialog.setAttribute('aria-labelledby','salesReportTitle');
+ const title=el('h2','Relat�rio de vendas');title.id='salesReportTitle';
+ const close=el('button','Fechar','secondary');close.type='button';close.onclick=()=>dialog.close();
+ const heading=el('div',undefined,'report-heading');heading.append(title,close);
+ const gate=document.createElement('form');gate.className='report-gate';gate.innerHTML='<p>Digite a mesma senha de acesso ao painel para consultar as vendas.</p><label for="reportPassword">Senha do painel</label><input id="reportPassword" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required autocomplete="current-password"><button type="submit">Abrir relat�rio</button><p id="reportGateStatus" role="status"></p>';
+ root.hidden=true;dialog.append(heading,gate,root);document.body.append(dialog);
+ const button=el('button','Relat�rio de vendas','secondary');button.type='button';$('changePassword').before(button);
+ let password='',generation=0;
+ function lock(){generation++;password='';data=null;root.hidden=true;gate.hidden=false;gate.reset();gate.querySelector('button').disabled=false;$('reportGateStatus').textContent='';$('reportStatus').textContent='';for(const id of ['reportTotals','reportChart','reportRanking'])$(id).replaceChildren();$('reportProduct').replaceChildren(new Option('Todos os produtos',''))}
+ button.onclick=()=>{lock();dialog.showModal();$('reportPassword').focus()};
+ dialog.addEventListener('close',lock);
+ gate.onsubmit=async e=>{e.preventDefault();password=$('reportPassword').value;$('reportPassword').value='';await load()};
+
+ const month=$('reportMonth'),metric=$('reportMetric'),product=$('reportProduct');month.value=today().slice(0,7);let data=null;
+ const make=(tag,txt,cls)=>el(tag,txt,cls);
+ function renderReport(){if(!data)return;const selected=product.value,filtered=selected?data.days.map(d=>({day:d.day,value:d.products[selected]?.value||0,units:d.products[selected]?.units||0,orders:d.products[selected]?.orders||0})):data.days;
+ const totals=filtered.reduce((a,d)=>({value:a.value+d.value,units:a.units+d.units,orders:a.orders+d.orders}),{value:0,units:0,orders:0});$('reportTotals').replaceChildren(...[['Valor dos produtos',money(totals.value)],['Unidades vendidas',totals.units],['Pedidos conclu�dos',totals.orders]].map(([label,v])=>{const c=make('div',undefined,'daily-card');c.append(make('span',label),make('strong',v));return c}));
+ const key=metric.value,max=Math.max(1,...filtered.map(d=>d[key]));$('reportChart').replaceChildren(...filtered.map(d=>{const c=make('div',undefined,'month-bar'),value=key==='value'?money(d[key]):String(d[key]);const bar=make('div',undefined,'month-fill');bar.style.height=(d[key]/max*100)+'%';c.title=d.day+' - '+value;c.append(make('span',value,'month-value'),bar,make('small',d.day.slice(-2)));return c}));
+ const list=$('reportRanking'),rank=Object.entries(data.products).sort((a,b)=>b[1].units-a[1].units||b[1].value-a[1].value);list.replaceChildren(...rank.map(([name,p],i)=>{const r=make('div',undefined,'rank-row');r.append(make('span',(i+1)+'. '+name),make('strong',p.units+' un.'),make('span',money(p.value)));return r}));if(!rank.length)list.append(make('p','Nenhum produto vendido no m�s.'));
+ }
+ async function load(){const current=month.value;if(!password||!dialog.open||!/^\d{4}-\d{2}$/.test(current))return;const request=++generation;$('reportStatus').textContent='Carregando relat�rio.';$('reportGateStatus').textContent='Verificando senha.';const submit=gate.querySelector('button');submit.disabled=true;try{
+ const result=await api('/api/admin/monthly',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({month:current,password})});
+ if(request!==generation||!dialog.open||month.value!==current)return;data=result;const prior=product.value;product.replaceChildren(new Option('Todos os produtos',''),...Object.keys(data.products).sort((a,b)=>a.localeCompare(b,'pt-BR')).map(n=>new Option(n,n)));if(Object.hasOwn(data.products,prior))product.value=prior;renderReport();gate.hidden=true;root.hidden=false;$('reportStatus').textContent='Relat�rio atualizado.';
+ }catch(e){if(request!==generation||!dialog.open)return;lock();$('reportGateStatus').textContent=e.message;$('reportPassword').focus()}finally{submit.disabled=false}}
+ $('reportLoad').onclick=load;month.onchange=load;metric.onchange=renderReport;product.onchange=renderReport;
+})();
